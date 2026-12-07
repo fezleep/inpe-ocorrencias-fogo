@@ -1,4 +1,4 @@
-﻿# Ocorrências de fogo em Corumbá
+# Ocorrências de fogo em Corumbá
 
 Consulta do Tema 3 do desafio IC/IT do INPE. O mapa apresenta 404 focos detectados pelo AQUA_M-T em setembro de 2024. Alterne entre pontos e agrupamentos mensais, selecione um dia UTC e clique nos símbolos para consultar atributos.
 
@@ -37,3 +37,17 @@ Para repetir a verificação visual, instale Google Chrome e execute:
 - [Programa Queimadas do INPE](https://data.inpe.br/queimadas/dados-abertos/index.html) e [CSV mensal do Brasil, setembro de 2024](https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202409.csv).
 - [Malha simplificada de Corumbá, IBGE](https://servicodados.ibge.gov.br/api/v3/malhas/municipios/5003207?formato=application/vnd.geo%2Bjson&qualidade=minima).
 - [Método e modelo de persistência](docs/DECISOES.md) · [Validação e capturas](docs/EVIDENCIAS.md) · [Roteiro de vídeo](docs/ROTEIRO.md).
+
+---
+
+Desenvolvido por Felipe Virginio
+
+Análise e Desenvolvimento de Sistemas · Geoprocessamento · Dados
+
+Documentação atualizada em 7 de dezembro de 2026
+
+Esta atualização do README contou com assistência de IA (OpenAI Codex).
+
+**Referência bibliográfica**
+
+VIRGINIO, Felipe. **Ocorrências de fogo em Corumbá**. GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-ocorrencias-fogo>. Acesso em: 7 dez. 2026.
