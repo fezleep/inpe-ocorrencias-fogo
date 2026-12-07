@@ -1,6 +1,12 @@
-# Ocorrências de fogo em Corumbá
+# Observatório Geoespacial de Queimadas
 
-Consulta do Tema 3 do desafio IC/IT do INPE. O mapa apresenta 404 focos detectados pelo AQUA_M-T em setembro de 2024. Alterne entre pontos e agrupamentos mensais, selecione um dia UTC e clique nos símbolos para consultar atributos.
+*Representação espaço-temporal de ocorrências de fogo em Corumbá/MS*
+
+O mapa reúne 404 focos detectados pelo AQUA_M-T em Corumbá em setembro de 2024. Na camada de pontos, cada símbolo corresponde a uma detecção térmica. Na camada de agrupamentos, o processamento liga pares de focos separados por até 2 km e 24 horas. Essas ligações podem formar cadeias mais extensas. A confirmação de um incêndio exige evidência independente.
+
+## Como consultar o mapa
+
+Alterne entre as camadas e clique nos símbolos para consultar seus atributos. Ao selecionar um dia em UTC, o mapa exibe os grupos que tiveram alguma detecção naquela data. O centro, a contagem de focos e o intervalo de cada grupo continuam referentes ao mês.
 
 ![Consulta dos agrupamentos](docs/capturas/grupos.png)
 
@@ -38,16 +44,12 @@ Para repetir a verificação visual, instale Google Chrome e execute:
 - [Malha simplificada de Corumbá, IBGE](https://servicodados.ibge.gov.br/api/v3/malhas/municipios/5003207?formato=application/vnd.geo%2Bjson&qualidade=minima).
 - [Método e modelo de persistência](docs/DECISOES.md) · [Validação e capturas](docs/EVIDENCIAS.md) · [Roteiro de vídeo](docs/ROTEIRO.md).
 
+## Referência bibliográfica
+
+VIRGINIO, Felipe. **Observatório Geoespacial de Queimadas**: Representação espaço-temporal de ocorrências de fogo em Corumbá/MS. Jacareí, SP: GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-ocorrencias-fogo>. Acesso em: 7 dez. 2026.
+
 ---
 
-Desenvolvido por Felipe Virginio
-
-Análise e Desenvolvimento de Sistemas · Geoprocessamento · Dados
-
-Documentação atualizada em 7 de dezembro de 2026
-
-Esta atualização do README contou com assistência de IA (OpenAI Codex).
-
-**Referência bibliográfica**
-
-VIRGINIO, Felipe. **Ocorrências de fogo em Corumbá**. GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-ocorrencias-fogo>. Acesso em: 7 dez. 2026.
+Felipe Virginio\
+Análise e Desenvolvimento de Sistemas | Geoprocessamento\
+Jacareí – SP · 2026
