@@ -1,14 +1,39 @@
-﻿# inpe-ocorrencias-fogo
+﻿# Ocorrências de fogo em Corumbá
 
-Tema 3 da seleção de bolsa IC/IT do INPE. Estrutura inicial para implementação incremental.
+Consulta do Tema 3 do desafio IC/IT do INPE. O mapa apresenta 404 focos detectados pelo AQUA_M-T em setembro de 2024. Alterne entre pontos e agrupamentos mensais, selecione um dia UTC e clique nos símbolos para consultar atributos.
 
-## Ambiente local
+![Consulta dos agrupamentos](docs/capturas/grupos.png)
 
-Com Python 3.12, execute na raiz do repositório pelo PowerShell.
+## Executar no PowerShell
+
+Na raiz deste repositório, com Python 3.12:
 
 ~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ~~~
 
-O pacote Python fica em src/. Consulte [as decisões](docs/DECISOES.md) e [as verificações executadas](docs/EVIDENCIAS.md).
+Abra http://127.0.0.1:5000. A aplicação inclui o recorte processado, Leaflet 1.9.4 e o contorno municipal para consulta local sem serviços externos.
+
+## Reprocessar e validar
+
+~~~powershell
+.\.venv\Scripts\python.exe src/inpe_ocorrencias_fogo/pipeline.py
+.\.venv\Scripts\python.exe -m unittest discover -v
+~~~
+
+Na primeira execução a pipeline baixa cerca de 389 MiB para data/setembro.csv. Nas seguintes, reutiliza o arquivo após conferir seu SHA-256. O resultado em static/ocorrencias.json contém duas FeatureCollections. Uma revisão da fonte que altere o hash exige reavaliação do recorte.
+
+Para repetir a verificação visual, instale Google Chrome e execute:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install playwright==1.65.3
+.\.venv\Scripts\python.exe -m tests.navegador
+~~~
+
+## Fontes e documentação
+
+- [Programa Queimadas do INPE](https://data.inpe.br/queimadas/dados-abertos/index.html) e [CSV mensal do Brasil, setembro de 2024](https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/mensal/Brasil/focos_mensal_br_202409.csv).
+- [Malha simplificada de Corumbá, IBGE](https://servicodados.ibge.gov.br/api/v3/malhas/municipios/5003207?formato=application/vnd.geo%2Bjson&qualidade=minima).
+- [Método e modelo de persistência](docs/DECISOES.md) · [Validação e capturas](docs/EVIDENCIAS.md) · [Roteiro de vídeo](docs/ROTEIRO.md).
