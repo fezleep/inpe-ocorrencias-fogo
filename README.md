@@ -1,5 +1,9 @@
 # Observatório Geoespacial de Queimadas
 
+## Demonstração no Windows
+
+Abra iniciar.bat na raiz para consultar o mapa offline. Selecione a representação e o dia UTC. A lista de dias informa o número de focos em cada data. Restaurar visualização recupera os grupos mensais e o enquadramento de Corumbá. Feche o terminal para encerrar. Em um clone novo, prepare a .venv conforme as instruções abaixo.
+
 *Representação espaço-temporal de ocorrências de fogo em Corumbá/MS*
 
 O mapa reúne 404 focos detectados pelo AQUA_M-T em Corumbá em setembro de 2024. Na camada de pontos, cada símbolo corresponde a uma detecção térmica. Na camada de agrupamentos, o processamento liga pares de focos separados por até 2 km e 24 horas. Essas ligações podem formar cadeias mais extensas. A confirmação de um incêndio exige evidência independente.

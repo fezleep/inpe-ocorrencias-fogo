@@ -1,4 +1,4 @@
-﻿const mapa = L.map("mapa");
+const mapa = L.map("mapa");
 L.control.scale({imperial:false}).addTo(mapa);
 mapa.attributionControl.addAttribution("Malha IBGE · Focos INPE");
 const camada = document.querySelector("#camada");
@@ -30,7 +30,18 @@ async function iniciar() {
   }));
   const borda = L.geoJSON(limite,{interactive:false,style:{color:"#667f70",weight:1.5,fillColor:"#fbfaf1",fillOpacity:1}}).addTo(mapa);
   mapa.fitBounds(borda.getBounds(),{padding:[12,12]});
-  for (let d=1; d<=30; d++) dia.add(new Option(d, String(d).padStart(2,"0")));
+  for (let d=1; d<=30; d++) {
+    const valor = String(d).padStart(2,"0");
+    const n = dados.focos.features.filter(f => f.properties.utc.slice(8,10) === valor).length;
+    dia.add(new Option(valor + " set · " + n + " focos", valor));
+  }
+  document.querySelector("#restaurar").onclick = () => {
+    dia.value = "";
+    camada.value = "grupos";
+    mapa.closePopup();
+    mapa.fitBounds(borda.getBounds(), {padding:[12,12]});
+    desenhar();
+  };
   function desenhar() {
     if (simbolos) simbolos.remove();
     const grupos = camada.value === "grupos";
